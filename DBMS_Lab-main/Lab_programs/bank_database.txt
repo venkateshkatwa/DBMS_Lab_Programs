@@ -1,0 +1,268 @@
+================================================================================
+          BANK DATABASE - SQL COMMANDS, SCHEMAS & QUERY RESULTS
+================================================================================
+
+--------------------------------------------------------------------------------
+1. TABLE CREATION COMMANDS (DDL)
+--------------------------------------------------------------------------------
+
+CREATE TABLE Branch (
+    branch_name VARCHAR(50),
+    branch_city VARCHAR(50),
+    assets DECIMAL(10, 2),
+    PRIMARY KEY (branch_name)
+);
+
+CREATE TABLE Customer (
+    Customer_name VARCHAR(50),
+    Street VARCHAR(100),
+    C_City VARCHAR(50),
+    PRIMARY KEY (Customer_name)
+);
+
+CREATE TABLE Account (
+    Account_No INT,
+    branch_name VARCHAR(50),
+    balance DECIMAL(15, 2),
+    PRIMARY KEY (Account_No),
+    FOREIGN KEY (branch_name) REFERENCES Branch(branch_name)
+);
+
+CREATE TABLE Depositor (
+    Customer_name VARCHAR(50),
+    Account_No INT,
+    PRIMARY KEY (Customer_name, Account_No),
+    FOREIGN KEY (Customer_name) REFERENCES Customer(Customer_name),
+    FOREIGN KEY (Account_No) REFERENCES Account(Account_No)
+);
+
+CREATE TABLE Loan (
+    Loan_No INT,
+    branch_name VARCHAR(50),
+    amount DECIMAL(15, 2),
+    PRIMARY KEY (Loan_No),
+    FOREIGN KEY (branch_name) REFERENCES Branch(branch_name)
+);
+
+
+--------------------------------------------------------------------------------
+2. DATA INSERTION COMMANDS (DML)
+--------------------------------------------------------------------------------
+
+-- Inserting into Branch
+INSERT INTO Branch VALUES ('Main branch', 'bengalore', 500000.00);
+INSERT INTO Branch VALUES ('MG Road Branch', 'Mysore', 450000.00);
+INSERT INTO Branch VALUES ('Central Branch', 'Belgavi', 750000.00);
+INSERT INTO Branch VALUES ('Colony Branch', 'Haveri', 600000.00);
+INSERT INTO Branch VALUES ('Market Branch', 'mangaluru', 700000.00);
+
+-- Inserting into Customer
+INSERT INTO Customer VALUES ('Raju', 'GKW layout', 'Bangalore');
+INSERT INTO Customer VALUES ('Vikas', '3rd main road', 'mangalore');
+INSERT INTO Customer VALUES ('Vinay', 'College Road', 'Vijayapure');
+INSERT INTO Customer VALUES ('Ajay', 'Ganesh Road', 'Bangalore');
+INSERT INTO Customer VALUES ('Akshay', '2nd main road', 'Belgavi');
+
+-- Inserting into Account
+INSERT INTO Account VALUES (1001, 'Main branch', 25000.00);
+INSERT INTO Account VALUES (1002, 'MG Road Branch', 50000.00);
+INSERT INTO Account VALUES (1003, 'Central Branch', 70000.00);
+INSERT INTO Account VALUES (1004, 'Colony Branch', 8000.00);
+INSERT INTO Account VALUES (1005, 'Market Branch', 20000.00);
+
+-- Inserting into Depositor
+INSERT INTO Depositor VALUES ('Raju', 1001);
+INSERT INTO Depositor VALUES ('Vikas', 1002);
+INSERT INTO Depositor VALUES ('Vinay', 1003);
+INSERT INTO Depositor VALUES ('Ajay', 1004);
+INSERT INTO Depositor VALUES ('Akshay', 1005);
+
+-- Inserting into Loan
+INSERT INTO Loan VALUES (501, 'Main branch', 100000.00);
+INSERT INTO Loan VALUES (502, 'MG Road Branch', 250000.00);
+INSERT INTO Loan VALUES (503, 'Central Branch', 150000.00);
+INSERT INTO Loan VALUES (504, 'Colony Branch', 280000.00);
+INSERT INTO Loan VALUES (505, 'Market Branch', 350000.00);
+
+
+--------------------------------------------------------------------------------
+3. INITIAL DATABASE STATE (ASCII DIAGRAMS)
+--------------------------------------------------------------------------------
+
+TABLE: Branch
++----------------+-------------+-----------+
+| branch_name    | branch_city | assets    |
++----------------+-------------+-----------+
+| Main branch    | bengalore   | 500000.00 |
+| MG Road Branch | Mysore      | 450000.00 |
+| Central Branch | Belgavi     | 750000.00 |
+| Colony Branch  | Haveri      | 600000.00 |
+| Market Branch  | mangaluru   | 700000.00 |
++----------------+-------------+-----------+
+
+TABLE: Customer
++---------------+---------------+-----------+
+| Customer_name | Street        | C_City    |
++---------------+---------------+-----------+
+| Raju          | GKW layout    | Bangalore |
+| Vikas         | 3rd main road | mangalore |
+| Vinay         | College Road  | Vijayapure|
+| Ajay          | Ganesh Road   | Bangalore |
+| Akshay        | 2nd main road | Belgavi   |
++---------------+---------------+-----------+
+
+TABLE: Account
++------------+----------------+----------+
+| Account_No | branch_name    | balance  |
++------------+----------------+----------+
+|       1001 | Main branch    | 25000.00 |
+|       1002 | MG Road Branch | 50000.00 |
+|       1003 | Central Branch | 70000.00 |
+|       1004 | Colony Branch  |  8000.00 |
+|       1005 | Market Branch  | 20000.00 |
++------------+----------------+----------+
+
+TABLE: Depositor
++---------------+------------+
+| Customer_name | Account_No |
++---------------+------------+
+| Raju          |       1001 |
+| Vikas         |       1002 |
+| Vinay         |       1003 |
+| Ajay          |       1004 |
+| Akshay        |       1005 |
++---------------+------------+
+
+TABLE: Loan
++---------+----------------+-----------+
+| Loan_No | branch_name    | amount    |
++---------+----------------+-----------+
+|     501 | Main branch    | 100000.00 |
+|     502 | MG Road Branch | 250000.00 |
+|     503 | Central Branch | 150000.00 |
+|     504 | Colony Branch  | 280000.00 |
+|     505 | Market Branch  | 350000.00 |
++---------+----------------+-----------+
+
+
+--------------------------------------------------------------------------------
+4. QUERY QUERIES AND RESULT TABLES
+--------------------------------------------------------------------------------
+
+-- Query i: Find all the customers who have an account at all the branches located in a specific city (Ex. bengalore).
+SELECT DISTINCT D.Customer_name
+FROM Depositor D
+JOIN Account A ON D.Account_No = A.Account_No
+WHERE A.branch_name IN (SELECT branch_name FROM Branch WHERE branch_city = 'bengalore')
+GROUP BY D.Customer_name
+HAVING COUNT(DISTINCT A.branch_name) = (
+    SELECT COUNT(*) 
+    FROM Branch 
+    WHERE branch_city = 'bengalore'
+);
+
+RESULT:
++---------------+
+| Customer_name |
++---------------+
+| Raju          |
++---------------+
+
+
+-- Query ii: Find all customers who have a loan at the bank but do not have an account.
+SELECT DISTINCT Customer_name 
+FROM Customer
+WHERE Customer_name IN (
+    SELECT Customer_name FROM Loan L 
+    JOIN Depositor D ON L.branch_name = (SELECT branch_name FROM Account WHERE Account_No = D.Account_No)
+) AND Customer_name NOT IN (SELECT Customer_name FROM Depositor);
+
+RESULT:
++---------------+
+| Customer_name |
++---------------+
+| (Empty Set)   |
++---------------+
+
+
+-- Query iii: Find all customers who have both an account and a loan at the Bangalore branch.
+SELECT DISTINCT D.Customer_name
+FROM Depositor D
+JOIN Account A ON D.Account_No = A.Account_No
+WHERE A.branch_name = 'Main branch'
+INTERSECT
+SELECT DISTINCT Customer_name
+FROM Customer C
+JOIN Branch B ON C.C_City = B.branch_city
+WHERE B.branch_name = 'Main branch';
+
+RESULT:
++---------------+
+| Customer_name |
++---------------+
+| Raju          |
++---------------+
+
+
+-- Query iv: Find the names of all branches that have greater assets than all branches located in Bangalore (bengalore).
+SELECT branch_name
+FROM Branch
+WHERE assets > ALL (
+    SELECT assets
+    FROM Branch
+    WHERE branch_city = 'bengalore'
+);
+
+RESULT:
++---------------+
+| branch_name   |
++---------------+
+| Central Branch|
+| Colony Branch |
+| Market Branch |
++---------------+
+
+
+-- Query v: Demonstrate how you delete all account tuples at every branch located in a specific city (Ex. Belgavi).
+DELETE FROM Depositor
+WHERE Account_No IN (
+    SELECT Account_No 
+    FROM Account 
+    WHERE branch_name IN (
+        SELECT branch_name 
+        FROM Branch 
+        WHERE branch_city = 'Belgavi'
+    )
+);
+
+DELETE FROM Account
+WHERE branch_name IN (
+    SELECT branch_name
+    FROM Branch
+    WHERE branch_city = 'Belgavi'
+);
+
+RESULT (Updated Account Table):
++------------+----------------+----------+
+| Account_No | branch_name    | balance  |
++------------+----------------+----------+
+|       1001 | Main branch    | 25000.00 |
+|       1002 | MG Road Branch | 50000.00 |
+|       1004 | Colony Branch  |  8000.00 |
+|       1005 | Market Branch  | 20000.00 |
++------------+----------------+----------+
+
+
+-- Query vi: Update the Balance of all accounts by 5%
+UPDATE Account
+SET balance = balance * 1.05;
+
+RESULT (Updated Account Table):
++------------+----------------+----------+
+| Account_No | branch_name    | balance  |
++------------+----------------+----------+
+|       1001 | Main branch    | 26250.00 |
+|       1002 | MG Road Branch | 52500.00 |
+|       1004 | Colony Branch  |  8400.00 |
+|       1005 | Market Branch  | 21000.00 |
++------------+----------------+----------+

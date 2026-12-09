@@ -1,0 +1,194 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| banking            |
+| banking2           |
+| company_id         |
+| dhruvprakash       |
+| emp                |
+| information_schema |
+| insurance          |
+| insurence2         |
+| krishna            |
+| mysql              |
+| newdatabase        |
+| performance_schema |
+| sakila             |
+| students           |
+| sys                |
+| world              |
++--------------------+
+16 rows in set (0.00 sec)
+
+mysql> use campany_id;
+ERROR 1049 (42000): Unknown database 'campany_id'
+mysql> use company_id;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_company_id |
++----------------------+
+| assigned_to          |
+| department           |
+| employee             |
+| incentive            |
+| project              |
++----------------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from assigned_to;
++--------+---------+------------+
+| emp_no | proj_no | role       |
++--------+---------+------------+
+|    101 |     201 | Developer  |
+|    102 |     202 | HR Analyst |
+|    103 |     203 | Developer  |
+|    104 |     204 | Designer   |
+|    105 |     205 | Tester     |
++--------+---------+------------+
+5 rows in set (0.01 sec)
+
+mysql> select * from department;
++---------+-----------+-----------+
+| dept_no | dept_name | location  |
++---------+-----------+-----------+
+|      10 | IT        | Bengaluru |
+|      20 | HR        | Hyderabad |
+|      30 | Finance   | Mysuru    |
+|      40 | Marketing | Chennai   |
+|      50 | Sales     | Bengaluru |
++---------+-----------+-----------+
+5 rows in set (0.01 sec)
+
+mysql> select * from employee;
++--------+-------+------------+----------+---------+------------+
+| emp_no | name  | hire_date  | Salary   | dept_no | manager_id |
++--------+-------+------------+----------+---------+------------+
+|    101 | Rahul | 2022-01-10 | 75000.00 |      10 |       NULL |
+|    102 | Priya | 2022-03-15 | 70000.00 |      20 |       NULL |
+|    103 | Arjun | 2023-02-12 | 65000.00 |      30 |       NULL |
+|    104 | Sneha | 2023-06-05 | 60000.00 |      40 |       NULL |
+|    105 | Kiran | 2024-01-12 | 55000.00 |      50 |       NULL |
++--------+-------+------------+----------+---------+------------+
+5 rows in set (0.01 sec)
+
+mysql> select * from incentive;
++--------------+--------+----------------+---------+
+| incentive_id | emp_no | incentive_date | amount  |
++--------------+--------+----------------+---------+
+|          301 |    101 | 2025-01-15     | 5000.00 |
+|          302 |    102 | 2025-02-10     | 4000.00 |
+|          303 |    103 | 2025-03-05     | 3000.00 |
+|          304 |    104 | 2025-04-12     | 2500.00 |
+|          305 |    105 | 2025-05-20     | 3500.00 |
++--------------+--------+----------------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from project;
++---------+--------------+---------------+
+| proj_no | proj_name    | proj_location |
++---------+--------------+---------------+
+|     201 | Web Dev      | Bengaluru     |
+|     202 | Payroll      | Hyderabad     |
+|     203 | Banking App  | Mysuru        |
+|     204 | Sales Portal | Chennai       |
+|     205 | Mobile App   | Bengaluru     |
++---------+--------------+---------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT e.name FROM employee e JOIN employee m ON e.manager_id=m.emp_no GROUP BY m.emp_no,e.name ORDER BY COUNT(*) DESC LIMIT 1;
+Empty set (0.00 sec)
+
+mysql> SELECT e.name FROM employee e JOIN employee m ON e.manager_id=m.emp_no GROUP BY m.emp_no,e.name ORDER BY COUNT(*) DESC;
+Empty set (0.00 sec)
+
+mysql> SELECT m.name FROM employee m JOIN employee e ON m.emp_no=e.manager_id GROUP BY m.emp_no,m.name,m.salary HAVING m.salary>AVG(e.salary);
+Empty set (0.00 sec)
+
+mysql> SELECT d.dept_name,e.name AS manager_name FROM department d JOIN employee e ON d.dept_no=e.dept_no WHERE e.manager_id IS NULL;
++-----------+--------------+
+| dept_name | manager_name |
++-----------+--------------+
+| IT        | Rahul        |
+| HR        | Priya        |
+| Finance   | Arjun        |
+| Marketing | Sneha        |
+| Sales     | Kiran        |
++-----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT m.name,COUNT(*) FROM employee e,employee m WHERE e.manager_id=m.emp_no GROUP BY m.emp_no,m.name HAVING COUNT(*)=(SELECT MAX(mycount) FROM (SELECT COUNT(*) mycount FROM employee GROUP BY manager_id) a);
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM employee m WHERE m.emp_no IN (SELECT manager_id FROM employee WHERE manager_id IS NOT NULL) AND m.Salary>(SELECT AVG(e.Salary) FROM employee e WHERE e.manager_id=m.emp_no);
+Empty set (0.00 sec)
+
+mysql> SELECT d.dept_name,e.name FROM employee e JOIN department d ON e.dept_no=d.dept_no WHERE e.manager_id IS NULL;
++-----------+-------+
+| dept_name | name  |
++-----------+-------+
+| IT        | Rahul |
+| HR        | Priya |
+| Finance   | Arjun |
+| Marketing | Sneha |
+| Sales     | Kiran |
++-----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT e.*,i.amount FROM employee e JOIN incentive i ON e.emp_no=i.emp_no WHERE MONTH(i.incentive_date)=2 AND YEAR(i.incentive_date)=2019 AND 2=(SELECT COUNT(*) FROM incentive j WHERE MONTH(j.incentive_date)=2 AND YEAR(j.incentive_date)=2019 AND i.amount<=j.amount);
+Empty set (0.00 sec)
+
+mysql> ^C
+mysql> SELECT * FROM employee e WHERE e.dept_no=(SELECT e1.dept_no FROM employee e1 WHERE e1.emp_no=e.manager_id);
+Empty set (0.00 sec)
+
+mysql> SELECT e.emp_no FROM employee e,assigned_to a,project p WHERE e.emp_no=a.emp_no AND a.proj_no=p.proj_no AND p.proj_location IN ('Bengaluru','Hyderabad','Mysuru');
++--------+
+| emp_no |
++--------+
+|    101 |
+|    102 |
+|    103 |
+|    105 |
++--------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT e.name,e.emp_no,d.dept_name,a.role,d.location,p.proj_location FROM employee e,department d,assigned_to a,project p WHERE e.dept_no=d.dept_no AND e.emp_no=a.emp_no AND a.proj_no=p.proj_no AND d.location=p.proj_location;
++-------+--------+-----------+------------+-----------+---------------+
+| name  | emp_no | dept_name | role       | location  | proj_location |
++-------+--------+-----------+------------+-----------+---------------+
+| Rahul |    101 | IT        | Developer  | Bengaluru | Bengaluru     |
+| Priya |    102 | HR        | HR Analyst | Hyderabad | Hyderabad     |
+| Arjun |    103 | Finance   | Developer  | Mysuru    | Mysuru        |
+| Sneha |    104 | Marketing | Designer   | Chennai   | Chennai       |
+| Kiran |    105 | Sales     | Tester     | Bengaluru | Bengaluru     |
++-------+--------+-----------+------------+-----------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT e.name,e.emp_no FROM employee e JOIN incentive i ON e.emp_no=i.emp_no WHERE (e.Salary+i.amount)>=ANY(SELECT e1.Salary FROM employee e1);
++-------+--------+
+| name  | emp_no |
++-------+--------+
+| Rahul |    101 |
+| Priya |    102 |
+| Arjun |    103 |
+| Sneha |    104 |
+| Kiran |    105 |
++-------+--------+
+5 rows in set (0.00 sec)
+
+mysql>

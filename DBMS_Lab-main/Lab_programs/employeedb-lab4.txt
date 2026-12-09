@@ -1,0 +1,292 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| banking            |
+| banking2           |
+| dhruvprakash       |
+| information_schema |
+| insurance          |
+| insurence2         |
+| krishna            |
+| mysql              |
+| newdatabase        |
+| performance_schema |
+| sakila             |
+| students           |
+| sys                |
+| world              |
++--------------------+
+14 rows in set (0.00 sec)
+
+mysql> create database employee_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use employee_db;
+Database changed
+mysql> create table department(dept_no INT PRIMARY KEY, dept_name VARCHAR(50), location VARCHAR(50));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE EMPLOYEE (
+    ->     emp_no INT PRIMARY KEY,
+    ->     name VARCHAR(50),
+    ->     hire_date DATE,
+    ->     Salary DECIMAL(10, 2),
+    ->     dept_no INT,
+    ->     manager_id INT,
+    ->     FOREIGN KEY (dept_no) REFERENCES DEPARTMENT(dept_no),
+    ->     FOREIGN KEY (manager_id) REFERENCES EMPLOYEE(emp_no)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE PROJECT (
+    ->     proj_no INT PRIMARY KEY,
+    ->     proj_name VARCHAR(50),
+    ->     proj_location VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE ASSIGNED_TO (
+    ->     emp_no INT,
+    ->     proj_no INT,
+    ->     role VARCHAR(50),
+    ->     PRIMARY KEY (emp_no, proj_no),
+    ->     FOREIGN KEY (emp_no) REFERENCES EMPLOYEE(emp_no),
+    ->     FOREIGN KEY (proj_no) REFERENCES PROJECT(proj_no)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE INCENTIVE (
+    ->     incentive_id INT PRIMARY KEY,
+    ->     emp_no INT,
+    ->     incentive_date DATE,
+    ->     amount DECIMAL(10, 2),
+    ->     FOREIGN KEY (emp_no) REFERENCES EMPLOYEE(emp_no)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO DEPARTMENT VALUES (10, 'IT', 'Bengaluru');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO DEPARTMENT VALUES (20, 'HR', 'Hyderabad');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO DEPARTMENT VALUES (30, 'Finance', 'Mysuru');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO DEPARTMENT VALUES (40, 'Marketing', 'Chennai');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO DEPARTMENT VALUES (50, 'Sales', 'Bengaluru');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from department;
++---------+-----------+-----------+
+| dept_no | dept_name | location  |
++---------+-----------+-----------+
+|      10 | IT        | Bengaluru |
+|      20 | HR        | Hyderabad |
+|      30 | Finance   | Mysuru    |
+|      40 | Marketing | Chennai   |
+|      50 | Sales     | Bengaluru |
++---------+-----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> INSERT INTO EMPLOYEE VALUES (101, 'Rahul', '2022-01-10', 75000.00, 10, NULL);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE VALUES (102, 'Priya', '2022-03-15', 70000.00, 20, NULL);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE VALUES (103, 'Arjun', '2023-02-12', 65000.00, 30, NULL);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE VALUES (104, 'Sneha', '2023-06-05', 60000.00, 40, NULL);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE VALUES (105, 'Kiran', '2024-01-12', 55000.00, 50, NULL);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from employee;
++--------+-------+------------+----------+---------+------------+
+| emp_no | name  | hire_date  | Salary   | dept_no | manager_id |
++--------+-------+------------+----------+---------+------------+
+|    101 | Rahul | 2022-01-10 | 75000.00 |      10 |       NULL |
+|    102 | Priya | 2022-03-15 | 70000.00 |      20 |       NULL |
+|    103 | Arjun | 2023-02-12 | 65000.00 |      30 |       NULL |
+|    104 | Sneha | 2023-06-05 | 60000.00 |      40 |       NULL |
+|    105 | Kiran | 2024-01-12 | 55000.00 |      50 |       NULL |
++--------+-------+------------+----------+---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO PROJECT VALUES (201, 'Web Dev', 'Bengaluru');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO PROJECT VALUES (202, 'Payroll', 'Hyderabad');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO PROJECT VALUES (203, 'Banking App', 'Mysuru');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO PROJECT VALUES (204, 'Sales Portal', 'Chennai');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO PROJECT VALUES (205, 'Mobile App', 'Bengaluru');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from project;
++---------+--------------+---------------+
+| proj_no | proj_name    | proj_location |
++---------+--------------+---------------+
+|     201 | Web Dev      | Bengaluru     |
+|     202 | Payroll      | Hyderabad     |
+|     203 | Banking App  | Mysuru        |
+|     204 | Sales Portal | Chennai       |
+|     205 | Mobile App   | Bengaluru     |
++---------+--------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO ASSIGNED_TO VALUES (101, 201, 'Developer');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO ASSIGNED_TO VALUES (102, 202, 'HR Analyst');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO ASSIGNED_TO VALUES (103, 203, 'Developer');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO ASSIGNED_TO VALUES (104, 204, 'Designer');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO ASSIGNED_TO VALUES (105, 205, 'Tester');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from assigned_to;
++--------+---------+------------+
+| emp_no | proj_no | role       |
++--------+---------+------------+
+|    101 |     201 | Developer  |
+|    102 |     202 | HR Analyst |
+|    103 |     203 | Developer  |
+|    104 |     204 | Designer   |
+|    105 |     205 | Tester     |
++--------+---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO INCENTIVE VALUES (301, 101, '2025-01-15', 5000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO INCENTIVE VALUES (302, 102, '2025-02-10', 4000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO INCENTIVE VALUES (303, 103, '2025-03-05', 3000.00);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO INCENTIVE VALUES (304, 104, '2025-04-12', 2500.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO INCENTIVE VALUES (305, 105, '2025-05-20', 3500.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from incentive;
++--------------+--------+----------------+---------+
+| incentive_id | emp_no | incentive_date | amount  |
++--------------+--------+----------------+---------+
+|          301 |    101 | 2025-01-15     | 5000.00 |
+|          302 |    102 | 2025-02-10     | 4000.00 |
+|          303 |    103 | 2025-03-05     | 3000.00 |
+|          304 |    104 | 2025-04-12     | 2500.00 |
+|          305 |    105 | 2025-05-20     | 3500.00 |
++--------------+--------+----------------+---------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> SELECT DISTINCT A.emp_no
+    -> FROM ASSIGNED_TO A
+    -> JOIN PROJECT P ON A.proj_no = P.proj_no
+    -> WHERE P.proj_location IN ('Bengaluru', 'Hyderabad', 'Mysuru');
++--------+
+| emp_no |
++--------+
+|    101 |
+|    102 |
+|    103 |
+|    105 |
++--------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT E.emp_no
+    -> FROM EMPLOYEE E
+    -> WHERE NOT EXISTS (
+    ->     SELECT 1
+    ->     FROM INCENTIVE I
+    ->     WHERE I.emp_no = E.emp_no
+    -> );
+Empty set (0.00 sec)
+
+mysql> SELECT
+    ->     E.name,
+    ->     E.emp_no,
+    ->     D.dept_name,
+    ->     A.role AS Job_role,
+    ->     D.Location AS department_location,
+    ->     P.proj_location AS Project_location
+    -> FROM EMPLOYEE E
+    -> JOIN DEPARTMENT D ON E.dept_no = D.dept_no
+    -> JOIN ASSIGNED_TO A ON E.emp_no = A.emp_no
+    -> JOIN PROJECT P ON A.proj_no = P.proj_no
+    -> WHERE D.Location = P.proj_location;
++-------+--------+-----------+------------+---------------------+------------------+
+| name  | emp_no | dept_name | Job_role   | department_location | Project_location |
++-------+--------+-----------+------------+---------------------+------------------+
+| Rahul |    101 | IT        | Developer  | Bengaluru           | Bengaluru        |
+| Priya |    102 | HR        | HR Analyst | Hyderabad           | Hyderabad        |
+| Arjun |    103 | Finance   | Developer  | Mysuru              | Mysuru           |
+| Sneha |    104 | Marketing | Designer   | Chennai             | Chennai          |
+| Kiran |    105 | Sales     | Tester     | Bengaluru           | Bengaluru        |
++-------+--------+-----------+------------+---------------------+------------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     E.name,
+    ->     E.emp_no,
+    ->     D.dept_name,
+    ->     A.role AS Job_role,
+    ->     D.Location AS department_location,
+    ->     P.proj_location AS Project_location
+    -> FROM EMPLOYEE E
+    -> JOIN DEPARTMENT D ON E.dept_no = D.dept_no
+    -> JOIN ASSIGNED_TO A ON E.emp_no = A.emp_no
+    -> JOIN PROJECT P ON A.proj_no = P.proj_no
+    -> WHERE D.Location = P.proj_location;
++-------+--------+-----------+------------+---------------------+------------------+
+| name  | emp_no | dept_name | Job_role   | department_location | Project_location |
++-------+--------+-----------+------------+---------------------+------------------+
+| Rahul |    101 | IT        | Developer  | Bengaluru           | Bengaluru        |
+| Priya |    102 | HR        | HR Analyst | Hyderabad           | Hyderabad        |
+| Arjun |    103 | Finance   | Developer  | Mysuru              | Mysuru           |
+| Sneha |    104 | Marketing | Designer   | Chennai             | Chennai          |
+| Kiran |    105 | Sales     | Tester     | Bengaluru           | Bengaluru        |
++-------+--------+-----------+------------+---------------------+------------------+
+5 rows in set (0.00 sec)
+
+mysql>

@@ -1,0 +1,117 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database supplierDB;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use supplierDB;
+Database changed
+mysql> create table supplier(supplier_id INT PRIMARY KEY, supplier_name VARCHAR(50), City Varchar(50));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table part(part_id INT Primary KEY, part_name varchar(50),color varchar(30));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table catalog(supplier_id INT, Part_id INT, Cost decimal(10,2) check (cost>=0),PRIMARY KEY (Supplier_id,part_id), FOREIGN KEY (supplier_id) REFERENCES supplier(supplier_id), Foreign KEY (part_id) References part(part_id));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into supplier values(1,"ABC Supplier","Bengalore");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into supplier values(2,"xyz Supplier","Mysore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into supplier values(3,"pqr Supplier","bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into supplier values(4,"bcd Supplier","mangalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into supplier values(5,"EFG Supplier","Bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from supplier;
++-------------+---------------+-----------+
+| supplier_id | supplier_name | City      |
++-------------+---------------+-----------+
+|           1 | ABC Supplier  | Bengalore |
+|           2 | xyz Supplier  | Mysore    |
+|           3 | pqr Supplier  | bengalore |
+|           4 | bcd Supplier  | mangalore |
+|           5 | EFG Supplier  | Bengalore |
++-------------+---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> insert into part values(101,"bolt","red");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into part values(102,"nut","blue");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into part values(103,"screw","black");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into part values(104,"washer","black");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into part values(105,"washer","silver");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from part;
++---------+-----------+--------+
+| part_id | part_name | color  |
++---------+-----------+--------+
+|     101 | bolt      | red    |
+|     102 | nut       | blue   |
+|     103 | screw     | black  |
+|     104 | washer    | black  |
+|     105 | washer    | silver |
++---------+-----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> insert into catalog values(1,101,50);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into catalog values(1,102,30);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into catalog values(2,101,40);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into catalog values(2,103,60);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into catalog values(3,102,25);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into catalog values(4,105,50);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into catalog values(5,104,30);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from catalog;
++-------------+---------+-------+
+| supplier_id | Part_id | Cost  |
++-------------+---------+-------+
+|           1 |     101 | 50.00 |
+|           1 |     102 | 30.00 |
+|           2 |     101 | 40.00 |
+|           2 |     103 | 60.00 |
+|           3 |     102 | 25.00 |
+|           4 |     105 | 50.00 |
+|           5 |     104 | 30.00 |
++-------------+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql>

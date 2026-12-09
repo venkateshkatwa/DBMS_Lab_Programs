@@ -1,0 +1,298 @@
+mysql> show tables;
++----------------------+
+| Tables_in_insurence2 |
++----------------------+
+| accident             |
+| car                  |
+| owns                 |
+| participated         |
+| person               |
+| person1              |
++----------------------+
+6 rows in set (0.00 sec)
+
+mysql> select*from accident;
++------------+---------------+-------------+
+| report_num | accident_date | location    |
++------------+---------------+-------------+
+|       5001 | 2026-01-15    | Bangalore   |
+|       5002 | 2026-02-20    | Mangalore   |
+|       5003 | 2026-03-10    | Mumbai      |
+|       5004 | 2026-09-13    | Bengalore   |
+|       5005 | 2026-01-20    | Maharashtra |
++------------+---------------+-------------+
+5 rows in set (0.01 sec)
+
+mysql> select distinct accident_date and location from accident;
++----------------------------+
+| accident_date and location |
++----------------------------+
+|                          0 |
++----------------------------+
+1 row in set, 5 warnings (0.00 sec)
+
+mysql> select distinct accident_date, location from accident;
++---------------+-------------+
+| accident_date | location    |
++---------------+-------------+
+| 2026-01-15    | Bangalore   |
+| 2026-02-20    | Mangalore   |
+| 2026-03-10    | Mumbai      |
+| 2026-09-13    | Bengalore   |
+| 2026-01-20    | Maharashtra |
++---------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> update participated Set[damage_amount=25000] where reg-num = 1013 AND report_num = 5003;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[damage_amount=25000] where reg-num = 1013 AND report_num = 5003' at line 1
+mysql> update participated Set damage_amount=25000 where reg-num = 1013 AND report_num = 5003;
+ERROR 1054 (42S22): Unknown column 'reg' in 'where clause'
+mysql> select * from participated;
++-----------+---------+------------+---------------+
+| Driver_id | reg_num | report_num | damage_amount |
++-----------+---------+------------+---------------+
+| 101       | 1011    |       5001 |      25000.00 |
+| 102       | 1012    |       5002 |      15000.00 |
+| 103       | 1013    |       5003 |      10000.00 |
+| 104       | 1014    |       5004 |      30000.00 |
+| 105       | 1015    |       5005 |     240000.00 |
++-----------+---------+------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> update participated Set damage_amount=25000 where reg_num = 1013 AND report_num = 5003;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from participated;
++-----------+---------+------------+---------------+
+| Driver_id | reg_num | report_num | damage_amount |
++-----------+---------+------------+---------------+
+| 101       | 1011    |       5001 |      25000.00 |
+| 102       | 1012    |       5002 |      15000.00 |
+| 103       | 1013    |       5003 |      25000.00 |
+| 104       | 1014    |       5004 |      30000.00 |
+| 105       | 1015    |       5005 |     240000.00 |
++-----------+---------+------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from accident;
++------------+---------------+-------------+
+| report_num | accident_date | location    |
++------------+---------------+-------------+
+|       5001 | 2026-01-15    | Bangalore   |
+|       5002 | 2026-02-20    | Mangalore   |
+|       5003 | 2026-03-10    | Mumbai      |
+|       5004 | 2026-09-13    | Bengalore   |
+|       5005 | 2026-01-20    | Maharashtra |
++------------+---------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> insert into accident values(5006,2026-11-4,"Mumbai");
+ERROR 1292 (22007): Incorrect date value: '2011' for column 'accident_date' at row 1
+mysql> insert into accident value(5006,2026-11-4,"Mumbai");
+ERROR 1292 (22007): Incorrect date value: '2011' for column 'accident_date' at row 1
+mysql> insert into accident value(5006,2026-1-4,"Mumbai");
+ERROR 1292 (22007): Incorrect date value: '2021' for column 'accident_date' at row 1
+mysql> insert into accident value(5006,"2026-11-4","Mumbai");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from accident;
++------------+---------------+-------------+
+| report_num | accident_date | location    |
++------------+---------------+-------------+
+|       5001 | 2026-01-15    | Bangalore   |
+|       5002 | 2026-02-20    | Mangalore   |
+|       5003 | 2026-03-10    | Mumbai      |
+|       5004 | 2026-09-13    | Bengalore   |
+|       5005 | 2026-01-20    | Maharashtra |
+|       5006 | 2026-11-04    | Mumbai      |
++------------+---------------+-------------+
+6 rows in set (0.00 sec)
+
+mysql> select distinct accident_date, location from accident;
++---------------+-------------+
+| accident_date | location    |
++---------------+-------------+
+| 2026-01-15    | Bangalore   |
+| 2026-02-20    | Mangalore   |
+| 2026-03-10    | Mumbai      |
+| 2026-09-13    | Bengalore   |
+| 2026-01-20    | Maharashtra |
+| 2026-11-04    | Mumbai      |
++---------------+-------------+
+6 rows in set (0.00 sec)
+
+mysql> select distinct driver_id from participated where damage_amount >= 25000;
++-----------+
+| driver_id |
++-----------+
+| 101       |
+| 103       |
+| 104       |
+| 105       |
++-----------+
+4 rows in set (0.00 sec)
+
+mysql> select distinct driver_id from participated where damage_amount <= 25000;
++-----------+
+| driver_id |
++-----------+
+| 101       |
+| 102       |
+| 103       |
++-----------+
+3 rows in set (0.00 sec)
+
+mysql> select from participated where damage_amount >= 25000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from participated where damage_amount >= 25000' at line 1
+mysql> select * from participated where damage_amount >= 25000;
++-----------+---------+------------+---------------+
+| Driver_id | reg_num | report_num | damage_amount |
++-----------+---------+------------+---------------+
+| 101       | 1011    |       5001 |      25000.00 |
+| 103       | 1013    |       5003 |      25000.00 |
+| 104       | 1014    |       5004 |      30000.00 |
+| 105       | 1015    |       5005 |     240000.00 |
++-----------+---------+------------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from car;
++---------+-----------+------+
+| reg_num | model     | year |
++---------+-----------+------+
+| 1011    | BMW       | 1989 |
+| 1012    | Maruthi   | 2011 |
+| 1013    | Honda     | 2011 |
+| 1014    | BMW Turbo | 2000 |
+| 1015    | Toyota    | 1970 |
++---------+-----------+------+
+5 rows in set (0.01 sec)
+
+mysql> select * from car order by year;
++---------+-----------+------+
+| reg_num | model     | year |
++---------+-----------+------+
+| 1015    | Toyota    | 1970 |
+| 1011    | BMW       | 1989 |
+| 1014    | BMW Turbo | 2000 |
+| 1012    | Maruthi   | 2011 |
+| 1013    | Honda     | 2011 |
++---------+-----------+------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(DISTINCT p.report_number) AS num_accidents
+    -> FROM PARTICIPATED p
+    -> JOIN CAR c ON p.regno = c.regno
+    -> ^C
+mysql> SELECT COUNT(DISTINCT p.report_number) AS num_accidents
+    -> FROM PARTICIPATED p
+    -> JOIN CAR c ON p.regno = c.regno
+    -> JOIN CAR c ON p.regno = c.regno^C
+mysql> select count(distinct p.report_num) as num_accidents from participated p join car c on p.reg_num = 1015 where c.model = "Toyota";
++---------------+
+| num_accidents |
++---------------+
+|             1 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) from accident where accident_date > "2026";
+ERROR 1525 (HY000): Incorrect DATE value: '2026'
+mysql> select count(*) from accident where accident_date > "2008-1-1";
++----------+
+| count(*) |
++----------+
+|        6 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) as total accident after 2008 from accident where accident_date > "2008-1-1";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'accident after 2008 from accident where accident_date > "2008-1-1"' at line 1
+mysql> select count(*) as "total accident after 2008" from accident where accident_date > "2008-1-1";
++---------------------------+
+| total accident after 2008 |
++---------------------------+
+|                         6 |
++---------------------------+
+1 row in set (0.00 sec)
+
+ ysql> select count(*) as "total accident after 2008" from accident where accident_date in "2008-1-1";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '"2008-1-1"' at line 1
+mysql> select count(*) as "total accident after 2008" from accident where accident_date = "2008-1-1";
++---------------------------+
+| total accident after 2008 |
++---------------------------+
+|                         0 |
++---------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from accident;
++------------+---------------+-------------+
+| report_num | accident_date | location    |
++------------+---------------+-------------+
+|       5001 | 2026-01-15    | Bangalore   |
+|       5002 | 2026-02-20    | Mangalore   |
+|       5003 | 2026-03-10    | Mumbai      |
+|       5004 | 2026-09-13    | Bengalore   |
+|       5005 | 2026-01-20    | Maharashtra |
+|       5006 | 2026-11-04    | Mumbai      |
++------------+---------------+-------------+
+6 rows in set (0.00 sec)
+
+mysql> select count(*) as "total accident after 2008" from accident where accident_date = "2026";
+ERROR 1525 (HY000): Incorrect DATE value: '2026'
+mysql> select count(*) as "total accident after 2008" from accident where accident_date = "2026-01-15";
++---------------------------+
+| total accident after 2008 |
++---------------------------+
+|                         1 |
++---------------------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) as "total accident in 2026" from accident where accident_date > "2026-01-01";
++------------------------+
+| total accident in 2026 |
++------------------------+
+|                      6 |
++------------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from participated order by damage_amount desc;
++-----------+---------+------------+---------------+
+| Driver_id | reg_num | report_num | damage_amount |
++-----------+---------+------------+---------------+
+| 105       | 1015    |       5005 |     240000.00 |
+| 104       | 1014    |       5004 |      30000.00 |
+| 101       | 1011    |       5001 |      25000.00 |
+| 103       | 1013    |       5003 |      25000.00 |
+| 102       | 1012    |       5002 |      15000.00 |
++-----------+---------+------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from participated AVG damage_amount;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'damage_amount' at line 1
+mysql> select avg(damage_amount) from participated;
++--------------------+
+| avg(damage_amount) |
++--------------------+
+|       67000.000000 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select name from person where driver_id in(select driver_id from participated where damage_amount > (select avg(damage_amount) from participated));
++--------+
+| name   |
++--------+
+| akshay |
++--------+
+1 row in set (0.01 sec)
+
+mysql> select MAX(damage_amount) from participated;
++--------------------+
+| MAX(damage_amount) |
++--------------------+
+|          240000.00 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql>

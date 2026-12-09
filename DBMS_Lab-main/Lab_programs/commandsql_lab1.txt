@@ -1,0 +1,394 @@
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| dhruvprakash       |
+| information_schema |
+| insurance          |
+| insurence2         |
+| krishna            |
+| mysql              |
+| newdatabase        |
+| performance_schema |
+| sakila             |
+| students           |
+| sys                |
+| world              |
++--------------------+
+12 rows in set (0.00 sec)
+
+mysql> use insurence2
+Database changed
+mysql> use insurence2;
+Database changed
+mysql> create table person(Driver_id varchar(10),name varchar(10),address varchar(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select * from person;
+Empty set (0.00 sec)
+
+mysql> insert into person values(101, vikas, bengalore);
+ERROR 1054 (42S22): Unknown column 'vikas' in 'field list'
+mysql> insert into person values(101, "vikas", bengalore);
+ERROR 1054 (42S22): Unknown column 'bengalore' in 'field list'
+mysql> insert into person values(101, "vikas", "bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from person;
++-----------+-------+-----------+
+| Driver_id | name  | address   |
++-----------+-------+-----------+
+| 101       | vikas | bengalore |
++-----------+-------+-----------+
+1 row in set (0.00 sec)
+
+mysql> insert into person values(102, "vinay", "mangalore");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into person values(103, "Ajay", "bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into person values(104, "nandish", "mumbai");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into person values(105, "akshay", "bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from person;
++-----------+---------+-----------+
+| Driver_id | name    | address   |
++-----------+---------+-----------+
+| 101       | vikas   | bengalore |
+| 102       | vinay   | mangalore |
+| 103       | Ajay    | bengalore |
+| 104       | nandish | mumbai    |
+| 105       | akshay  | bengalore |
++-----------+---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> create table person(Driver_id varchar(10) PRIMARY KEY,name varchar(10),address varchar(10));
+ERROR 1050 (42S01): Table 'person' already exists
+mysql> alter table person(Driver_id varchar(10) PRIMARY KEY,name varchar(10),address varchar(10));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(Driver_id varchar(10) PRIMARY KEY,name varchar(10),address varchar(10))' at line 1
+mysql> alter table person(Driver_id varchar(10) PRIMARY KEY,name varchar(10),address varchar(10));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(Driver_id varchar(10) PRIMARY KEY,name varchar(10),address varchar(10))' at line 1
+mysql> drop table person;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> create table person(Driver_id varchar(10) PRIMARY KEY,name varchar(10),address varchar(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into person values(101, "vikas", "bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into person values(102, "vinay", "mangalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into person values(103, "Ajay", "bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into person values(104, "nandish", "mumbai");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into person values(105, "akshay", "bengalore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from person;
++-----------+---------+-----------+
+| Driver_id | name    | address   |
++-----------+---------+-----------+
+| 101       | vikas   | bengalore |
+| 102       | vinay   | mangalore |
+| 103       | Ajay    | bengalore |
+| 104       | nandish | mumbai    |
+| 105       | akshay  | bengalore |
++-----------+---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> create table car(reg_num varchar(10) PRIMARY KEY,model varchar(10),year int);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into car values(1011, "BMW", 1989);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into car values(1012, "Maruthi", 2011);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into car values(1013, "Honda", 2011);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into car values(1014, "BMW Turbo", 2000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into car values(1015, "Toyota", 1970);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from car;
++---------+-----------+------+
+| reg_num | model     | year |
++---------+-----------+------+
+| 1011    | BMW       | 1989 |
+| 1012    | Maruthi   | 2011 |
+| 1013    | Honda     | 2011 |
+| 1014    | BMW Turbo | 2000 |
+| 1015    | Toyota    | 1970 |
++---------+-----------+------+
+5 rows in set (0.00 sec)
+
+mysql> create table owns( customer_id INT,);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> create table owns(FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1072 (42000): Key column 'Driver_id' doesn't exist in table
+mysql> create table owns(Driver_id varchar(10), FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10) FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FOREIGN KEY (reg_num) REFERENCES car(reg_num))' at line 1
+mysql> create table owns(Driver_id varchar(10), FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10), FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> select * from owns
+    -> ^C
+mysql> select * from owns;
+Empty set (0.00 sec)
+
+mysql> create table owns(Driver_id varchar(10), FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10), FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1050 (42S01): Table 'owns' already exists
+mysql> create table owns(Driver_id varchar(10) FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10) FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10) FOREIGN' at line 1
+mysql> create table owns(Driver_id varchar(10) FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10) FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10) FOREIGN' at line 1
+mysql> create table owns(Driver_id varchar(10), FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),reg_num varchar(10), FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1050 (42S01): Table 'owns' already exists
+mysql> select *from owns;
+Empty set (0.00 sec)
+
+mysql> desc owns;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| Driver_id | varchar(10) | YES  | MUL | NULL    |       |
+| reg_num   | varchar(10) | YES  | MUL | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from owns;
+Empty set (0.00 sec)
+
+mysql> select * from car;
++---------+-----------+------+
+| reg_num | model     | year |
++---------+-----------+------+
+| 1011    | BMW       | 1989 |
+| 1012    | Maruthi   | 2011 |
+| 1013    | Honda     | 2011 |
+| 1014    | BMW Turbo | 2000 |
+| 1015    | Toyota    | 1970 |
++---------+-----------+------+
+5 rows in set (0.00 sec)
+
+mysql> select * from person;
++-----------+---------+-----------+
+| Driver_id | name    | address   |
++-----------+---------+-----------+
+| 101       | vikas   | bengalore |
+| 102       | vinay   | mangalore |
+| 103       | Ajay    | bengalore |
+| 104       | nandish | mumbai    |
+| 105       | akshay  | bengalore |
++-----------+---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> insert table owns values(1011,101);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table owns values(1011,101)' at line 1
+mysql> insert table owns (Driver_id,reg_num) values (1011,101);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table owns (Driver_id,reg_num) values (1011,101)' at line 1
+mysql> drop table owns;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create tabel owns(Driver_id varchar(10),reg_num varchar(10), PRIMARY KEY (Driver_id, reg_num), FOREIGN KEY (driver_id),FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'tabel owns(Driver_id varchar(10),reg_num varchar(10), PRIMARY KEY (Driver_id, re' at line 1
+mysql> create table owns(Driver_id varchar(10),reg_num varchar(10), PRIMARY KEY (Driver_id, reg_num), FOREIGN KEY (driver_id),FOREIGN KEY (reg_num) REFERENCES car(reg_num));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',FOREIGN KEY (reg_num) REFERENCES car(reg_num))' at line 1
+mysql> CREATE TABLE owns (
+    ->     driver_id VARCHAR(10),
+    ->     reg_num VARCHAR(10),
+    ->     PRIMARY KEY (driver_id, reg_num),
+    ->     FOREIGN KEY (driver_id) REFERENCES person(driver_id),
+    ->     FOREIGN KEY (reg_num) REFERENCES car(reg_num)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> select * from owns;
+Empty set (0.00 sec)
+
+mysql> insert into owns values(101,1011);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into owns values(102,1012),(103,1013),(104,1014),(105,1015);
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from owns;
++-----------+---------+
+| driver_id | reg_num |
++-----------+---------+
+| 101       | 1011    |
+| 102       | 1012    |
+| 103       | 1013    |
+| 104       | 1014    |
+| 105       | 1015    |
++-----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> CREATE TABLE participated (
+    ->     Driver_id VARCHAR(10),
+    ->     reg_num VARCHAR(10),
+    ->     report_num INT,
+    ->     damage_amount DECIMAL(10,2),
+    ->     FOREIGN KEY (Driver_id) REFERENCES person(Driver_id),
+    ->     FOREIGN KEY (reg_num) REFERENCES car(reg_num)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO participated
+    -> VALUES (101, 1011, 5001, 25000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO participated
+    -> VALUES (102, 1012, 5002, 15000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO participated
+    -> VALUES (103, 1013, 5003, 10000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO participated
+    -> VALUES (104, 1014, 5004, 30000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO participated
+    -> VALUES (105, 1015, 5005, 240000.00);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM participated;
++-----------+---------+------------+---------------+
+| Driver_id | reg_num | report_num | damage_amount |
++-----------+---------+------------+---------------+
+| 101       | 1011    |       5001 |      25000.00 |
+| 102       | 1012    |       5002 |      15000.00 |
+| 103       | 1013    |       5003 |      10000.00 |
+| 104       | 1014    |       5004 |      30000.00 |
+| 105       | 1015    |       5005 |     240000.00 |
++-----------+---------+------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Accident (
+    ->     report_num INT PRIMARY KEY,
+    ->     accident_date DATE,
+    ->     location VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO Accident
+    -> VALUES (5001, '2026-01-15', 'Bangalore');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Accident
+    -> VALUES (5002, '2026-02-20', 'Mangalore');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Accident
+    -> VALUES (5003, '2026-03-10', 'Mumbai');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Accident
+    -> VALUES (5004, '2026-09-13', 'Bengalore');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Accident
+    -> VALUES (5005, '2026-01-20', 'Maharashtra');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from Accident;
++------------+---------------+-------------+
+| report_num | accident_date | location    |
++------------+---------------+-------------+
+|       5001 | 2026-01-15    | Bangalore   |
+|       5002 | 2026-02-20    | Mangalore   |
+|       5003 | 2026-03-10    | Mumbai      |
+|       5004 | 2026-09-13    | Bengalore   |
+|       5005 | 2026-01-20    | Maharashtra |
++------------+---------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> select * owns;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'owns' at line 1
+mysql> select * from owns;
++-----------+---------+
+| driver_id | reg_num |
++-----------+---------+
+| 101       | 1011    |
+| 102       | 1012    |
+| 103       | 1013    |
+| 104       | 1014    |
+| 105       | 1015    |
++-----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from car;
++---------+-----------+------+
+| reg_num | model     | year |
++---------+-----------+------+
+| 1011    | BMW       | 1989 |
+| 1012    | Maruthi   | 2011 |
+| 1013    | Honda     | 2011 |
+| 1014    | BMW Turbo | 2000 |
+| 1015    | Toyota    | 1970 |
++---------+-----------+------+
+5 rows in set (0.00 sec)
+
+mysql> select * from accident;
++------------+---------------+-------------+
+| report_num | accident_date | location    |
++------------+---------------+-------------+
+|       5001 | 2026-01-15    | Bangalore   |
+|       5002 | 2026-02-20    | Mangalore   |
+|       5003 | 2026-03-10    | Mumbai      |
+|       5004 | 2026-09-13    | Bengalore   |
+|       5005 | 2026-01-20    | Maharashtra |
++------------+---------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from participated;
++-----------+---------+------------+---------------+
+| Driver_id | reg_num | report_num | damage_amount |
++-----------+---------+------------+---------------+
+| 101       | 1011    |       5001 |      25000.00 |
+| 102       | 1012    |       5002 |      15000.00 |
+| 103       | 1013    |       5003 |      10000.00 |
+| 104       | 1014    |       5004 |      30000.00 |
+| 105       | 1015    |       5005 |     240000.00 |
++-----------+---------+------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from person;
++-----------+---------+-----------+
+| Driver_id | name    | address   |
++-----------+---------+-----------+
+| 101       | vikas   | bengalore |
+| 102       | vinay   | mangalore |
+| 103       | Ajay    | bengalore |
+| 104       | nandish | mumbai    |
+| 105       | akshay  | bengalore |
++-----------+---------+-----------+
+5 rows in set (0.00 sec)

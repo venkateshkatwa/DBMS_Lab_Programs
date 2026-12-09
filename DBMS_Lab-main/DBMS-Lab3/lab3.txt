@@ -1,0 +1,221 @@
+
+						BANKING DATABASE
+
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| banking            |
+| dhruvprakash       |
+| information_schema |
+| insurance          |
+| insurence2         |
+| krishna            |
+| mysql              |
+| newdatabase        |
+| performance_schema |
+| sakila             |
+| students           |
+| sys                |
+| world              |
++--------------------+
+13 rows in set (0.00 sec)
+
+
+mysql> create database banking2;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use banking2;
+Database changed
+
+
+mysql> create table branch(branch_name varchar(50) PRIMARY KEY,branch_city varchar(50), assets decimal(10,2));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table customer(customer_name varchar(50) PRIMARY KEY,street varchar(50),Customer_city varchar(50));
+Query OK, 0 rows affected (0.02 sec)
+
+
+mysql> CREATE TABLE account (
+    ->     Account_no INT PRIMARY KEY,
+    ->     Branch_name VARCHAR(50),
+    ->     balance DECIMAL(10, 2),
+    ->     FOREIGN KEY (Branch_name) REFERENCES branch(Branch_name)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+
+
+mysql> CREATE TABLE depositor(customer_name VARCHAR(50), Account_No INT, PRIMARY KEY(customer_name, Account_No), FOREIGN KEY (customer_name) REFERENCES customer(customer_name));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE loan (loan_no INT PRIMARY KEY, branch_name VARCHAR(50), amount DECIMAL(15,2), FOREIGN KEY (branch_name) REFERENCES Branch(branch_name));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into branch values("main branch","bengalore",500000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into branch values("mg road branch","mysore",450000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into branch values("central branch","belgavi",750000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into branch values("colony branch","haveri",600000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into branch values("market branch","mangalore",700000);
+Query OK, 1 row affected (0.00 sec)
+
+
+mysql> select * from branch;
++----------------+-------------+-----------+
+| branch_name    | branch_city | assets    |
++----------------+-------------+-----------+
+| central branch | belgavi     | 750000.00 |
+| colony branch  | haveri      | 600000.00 |
+| main branch    | bengalore   | 500000.00 |
+| market branch  | mangalore   | 700000.00 |
+| mg road branch | mysore      | 450000.00 |
++----------------+-------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> insert into customer values("raju","gkwlayout","benglore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into customer values("vikas","3rd main road","manglore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into customer values("vinay","college road","vijaypur");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into customer values("ajay","Ganesh road","Benglore");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into customer values("akshay","2nd main road","Belgavi");
+Query OK, 1 row affected (0.00 sec)
+
+
+mysql> select * from customer;
++---------------+---------------+---------------+
+| customer_name | street        | Customer_city |
++---------------+---------------+---------------+
+| ajay          | Ganesh road   | Benglore      |
+| akshay        | 2nd main road | Belgavi       |
+| raju          | gkwlayout     | benglore      |
+| vikas         | 3rd main road | manglore      |
+| vinay         | college road  | vijaypur      |
++---------------+---------------+---------------+
+5 rows in set (0.00 sec)
+
+
+
+mysql> insert into account values(1001,"Main branch",25000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into account values(1002,"Mg road branch",50000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into account values(1003,"Central branch",70000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into account values(1004,"Colony branch",80000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into account values(1005,"market branch",20000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into depositor values("Raju",1001);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into depositor values("vikas",1002);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into depositor values("vinay",1003);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into depositor values("ajay",1004);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into depositor values("akshay",1005);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into loan values(501,"main branch",100000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into loan values(502,"Mg road branch",250000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into loan values(503,"central branch",150000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into loan values(504,"colony branch",280000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into loan values(505,"market branch",350000);
+Query OK, 1 row affected (0.00 sec)
+
+
+mysql> select * from loan;
+
++---------+----------------+-----------+
+| loan_no | branch_name    | amount    |
++---------+----------------+-----------+
+|     501 | main branch    | 100000.00 |
+|     502 | Mg road branch | 250000.00 |
+|     503 | central branch | 150000.00 |
+|     504 | colony branch  | 280000.00 |
+|     505 | market branch  | 350000.00 |
++---------+----------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from account;
++------------+----------------+----------+
+| Account_no | Branch_name    | balance  |
++------------+----------------+----------+
+|       1001 | Main branch    | 25000.00 |
+|       1002 | Mg road branch | 50000.00 |
+|       1003 | Central branch | 70000.00 |
+|       1004 | Colony branch  | 80000.00 |
+|       1005 | market branch  | 20000.00 |
++------------+----------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from depositor;
++---------------+------------+
+| customer_name | Account_No |
++---------------+------------+
+| ajay          |       1004 |
+| akshay        |       1005 |
+| Raju          |       1001 |
+| vikas         |       1002 |
+| vinay         |       1003 |
++---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from customer;
++---------------+---------------+---------------+
+| customer_name | street        | Customer_city |
++---------------+---------------+---------------+
+| ajay          | Ganesh road   | Benglore      |
+| akshay        | 2nd main road | Belgavi       |
+| raju          | gkwlayout     | benglore      |
+| vikas         | 3rd main road | manglore      |
+| vinay         | college road  | vijaypur      |
++---------------+---------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from branch;
++----------------+-------------+-----------+
+| branch_name    | branch_city | assets    |
++----------------+-------------+-----------+
+| central branch | belgavi     | 750000.00 |
+| colony branch  | haveri      | 600000.00 |
+| main branch    | bengalore   | 500000.00 |
+| market branch  | mangalore   | 700000.00 |
+| mg road branch | mysore      | 450000.00 |
++----------------+-------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql>
